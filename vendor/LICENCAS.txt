@@ -1,0 +1,5 @@
+vendor/vosk.js — vosk-browser 0.0.8 (https://github.com/ccoreilly/vosk-browser)
+Licença Apache 2.0. Reconhecimento de voz Vosk compilado para o navegador.
+
+models/pt/model.tar.gz — vosk-model-small-pt-0.3 (https://alphacephei.com/vosk/models)
+Modelo de português do projeto Vosk (Alpha Cephei), licença Apache 2.0.

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Teleprompter">
+  <title>Teleprompter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><circle cx="16.5" cy="15.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M5 7h2l2-3h6l2 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M15.5 12.5a3.5 3.5 0 0 1-6 2.2M8.5 13.5a3.5 3.5 0 0 1 6-2.2M14.8 9.6v1.8H13M9.2 17.4v-1.8H11"/></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v18M8.5 7 3 12l5.5 5zM15.5 7 21 12l-5.5 5z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.6 14.5A8 8 0 1 0 6.3 6.3L4 10"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<!-- ================= Tela 1: seus roteiros ================= -->
+<main id="screen-library" class="screen">
+  <aside id="sidebar" class="sidebar" aria-label="Seus roteiros">
+    <div class="sidebar-head">
+      <div class="brand"><svg class="ic"><use href="#i-logo"/></svg>Teleprompter</div>
+      <button id="btn-close-sidebar" class="icon-btn only-mobile" aria-label="Fechar lista"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <button id="btn-new" class="btn block"><svg class="ic"><use href="#i-plus"/></svg>Novo roteiro</button>
+    <ul id="script-list" class="script-list"></ul>
+    <div class="sidebar-foot">
+      <button id="btn-diagnostics" class="btn ghost block">Testar este aparelho</button>
+      <button id="btn-install" class="btn ghost block" hidden><svg class="ic"><use href="#i-down"/></svg>Instalar como app</button>
+    </div>
+  </aside>
+
+  <section class="editor">
+    <header class="editor-head">
+      <button id="btn-open-sidebar" class="icon-btn only-mobile" aria-label="Seus roteiros"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <input id="script-title" class="title-input" placeholder="Título do roteiro" maxlength="120" aria-label="Título do roteiro">
+      <button id="btn-takes" class="btn ghost" title="Vídeos gravados deste roteiro"><svg class="ic"><use href="#i-film"/></svg><span id="takes-count">Takes</span></button>
+      <button id="btn-delete" class="icon-btn" aria-label="Apagar roteiro" title="Apagar roteiro"><svg class="ic"><use href="#i-trash"/></svg></button>
+    </header>
+    <textarea id="script-text" spellcheck="true" placeholder="Cole ou escreva seu roteiro aqui…" aria-label="Texto do roteiro"></textarea>
+    <footer class="editor-foot">
+      <div class="stats">
+        <span id="script-stats"></span>
+        <span class="hint">Texto entre [colchetes] vira lembrete e não precisa ser lido.</span>
+      </div>
+      <button id="btn-start" class="btn primary big"><svg class="ic"><use href="#i-play"/></svg>Iniciar</button>
+    </footer>
+  </section>
+</main>
+
+<!-- ================= Escolha do modo ================= -->
+<dialog id="dlg-setup" class="sheet">
+  <div class="sheet-body">
+    <h2>Como você vai usar?</h2>
+    <div class="mode-cards">
+      <label class="mode-card" id="card-record">
+        <input type="radio" name="mode" value="record">
+        <svg class="ic"><use href="#i-video"/></svg>
+        <strong>Gravar com este aparelho</strong>
+        <small>Usa a câmera e o microfone daqui. O texto fica colado na câmera.</small>
+      </label>
+      <label class="mode-card" id="card-prompt">
+        <input type="radio" name="mode" value="prompt">
+        <svg class="ic"><use href="#i-tablet"/></svg>
+        <strong>Só teleprompter</strong>
+        <small>Outra câmera grava. Este aparelho mostra o texto e escuta a voz.</small>
+      </label>
+    </div>
+
+    <div id="opts-record">
+      <div class="field"><span>Formato do vídeo</span>
+        <div class="seg" data-name="format"><button value="9:16">9:16 em pé</button><button value="16:9">16:9 deitado</button></div>
+      </div>
+      <div class="field"><span>Câmera</span>
+        <div class="seg" data-name="facing"><button value="user">Frontal (selfie)</button><button value="environment">Traseira</button></div>
+      </div>
+      <div class="field"><span>Qualidade</span>
+        <div class="seg" data-name="quality"><button value="720">720p</button><button value="1080">1080p (Full HD)</button><button value="4k">4K, se o aparelho permitir</button></div>
+      </div>
+    </div>
+
+    <div id="opts-prompt">
+      <label class="check"><input type="checkbox" id="opt-client"> <span>Modo cliente: esconde os botões. Para mostrar, segure o dedo na tela por 1 segundo.</span></label>
+      <label class="check"><input type="checkbox" id="opt-mirror"> <span>Espelhar o texto (para vidro de teleprompter)</span></label>
+    </div>
+
+    <div class="field"><span>Microfone</span>
+      <select id="opt-mic"><option value="">Padrão do aparelho</option></select>
+    </div>
+    <div class="field"><span>O texto anda</span>
+      <div class="seg" data-name="scrollMode"><button value="voice">Pela minha voz</button><button value="fixed">Em velocidade fixa</button></div>
+    </div>
+    <p id="setup-engine" class="muted small"></p>
+    <div class="sheet-actions">
+      <button id="btn-setup-cancel" class="btn ghost">Cancelar</button>
+      <button id="btn-go" class="btn primary">Começar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ================= Tela 2: teleprompter / gravação ================= -->
+<section id="screen-prompter" class="screen prompter" hidden>
+  <video id="preview" class="preview" playsinline muted autoplay></video>
+  <div id="pr-viewport" class="pr-viewport">
+    <div id="pr-text" class="pr-text"></div>
+    <div class="pr-readline" aria-hidden="true"></div>
+  </div>
+  <div id="pr-hud" class="pr-hud">
+    <span id="st-voice" class="chip"><i class="dot"></i><span>Pronto</span></span>
+    <span id="st-rec" class="chip rec" hidden><i class="dot"></i><span>REC 0:00</span></span>
+    <span id="st-time" class="chip">0:00</span>
+    <div class="progress"><div id="st-progress"></div></div>
+  </div>
+  <div id="pr-tip" class="pr-tip" hidden></div>
+  <div id="pr-orient" class="pr-orient" hidden></div>
+  <div id="pr-controls" class="pr-controls">
+    <button id="c-exit" class="icon-btn" aria-label="Sair" title="Sair (Esc)"><svg class="ic"><use href="#i-x"/></svg></button>
+    <button id="c-restart" class="icon-btn" aria-label="Voltar ao início" title="Voltar ao início"><svg class="ic"><use href="#i-restart"/></svg></button>
+    <button id="c-flip" class="icon-btn rec-only" aria-label="Trocar câmera" title="Trocar câmera"><svg class="ic"><use href="#i-flip"/></svg></button>
+    <button id="c-record" class="rec-btn rec-only" aria-label="Gravar" title="Gravar (G)"><i></i></button>
+    <button id="c-play" class="icon-btn big" aria-label="Começar a seguir" title="Pausar / continuar (espaço)"><svg class="ic"><use href="#i-play"/></svg></button>
+    <button id="c-mirror" class="icon-btn prompt-only" aria-label="Espelhar" title="Espelhar (M)"><svg class="ic"><use href="#i-mirror"/></svg></button>
+    <button id="c-full" class="icon-btn prompt-only" aria-label="Tela cheia" title="Tela cheia (F)"><svg class="ic"><use href="#i-full"/></svg></button>
+    <button id="c-settings" class="icon-btn" aria-label="Ajustes" title="Ajustes"><svg class="ic"><use href="#i-sliders"/></svg></button>
+  </div>
+  <div id="pr-countdown" class="pr-countdown" hidden></div>
+  <div id="pr-overlay" class="pr-overlay" hidden>
+    <div class="ov-box">
+      <div id="ov-spin" class="spinner" hidden></div>
+      <div id="ov-title"></div>
+      <div id="ov-text"></div>
+      <div id="ov-actions" class="ov-actions"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Ajustes ================= -->
+<aside id="settings" class="settings" hidden aria-label="Ajustes">
+  <header><h2>Ajustes</h2><button id="settings-close" class="icon-btn" aria-label="Fechar ajustes"><svg class="ic"><use href="#i-x"/></svg></button></header>
+  <div class="settings-body">
+    <h3>Texto</h3>
+    <label class="range prompt-only">Tamanho da letra <output id="o-font"></output><input type="range" id="s-font" min="20" max="150" step="2"></label>
+    <label class="range rec-only">Tamanho da letra <output id="o-fontrec"></output><input type="range" id="s-fontrec" min="16" max="60" step="1"></label>
+    <label class="range rec-only">Linhas visíveis <output id="o-lines"></output><input type="range" id="s-lines" min="1" max="6" step="1"></label>
+    <label class="range">Largura da coluna <output id="o-width"></output><input type="range" id="s-width" min="40" max="100" step="1"></label>
+    <label class="range prompt-only">Altura da linha de leitura <output id="o-readline"></output><input type="range" id="s-readline" min="4" max="70" step="1"></label>
+    <div class="field"><span>Cores</span>
+      <div class="seg" data-name="theme"><button value="dark">Branco no preto</button><button value="yellow">Amarelo no preto</button><button value="light">Preto no branco</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="s-dim"> <span>Apagar as palavras já lidas</span></label>
+    <label class="check prompt-only"><input type="checkbox" id="s-mirrorH"> <span>Espelhar na horizontal (vidro de teleprompter)</span></label>
+    <label class="check prompt-only"><input type="checkbox" id="s-mirrorV"> <span>Espelhar na vertical</span></label>
+
+    <h3>Rolagem</h3>
+    <div class="field"><span>O texto anda</span>
+      <div class="seg" data-name="scrollMode"><button value="voice">Pela minha voz</button><button value="fixed">Em velocidade fixa</button></div>
+    </div>
+    <label class="range">Velocidade fixa <output id="o-wpm"></output><input type="range" id="s-wpm" min="60" max="260" step="5"></label>
+    <div class="field"><span>Contagem antes de começar</span>
+      <div class="seg" data-name="countdown"><button value="0">Sem contagem</button><button value="3">3 segundos</button><button value="5">5 segundos</button></div>
+    </div>
+
+    <h3>Voz</h3>
+    <div class="field"><span>Reconhecimento de voz</span>
+      <div class="seg" data-name="engine"><button value="auto">Automático</button><button value="local">Offline (no aparelho)</button><button value="browser">Do navegador</button></div>
+    </div>
+    <div class="field"><span>Tolerância a palavras parecidas</span>
+      <div class="seg" data-name="sensitivity"><button value="strict">Rigorosa</button><button value="normal">Normal</button><button value="loose">Flexível</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="s-vocab"> <span>Offline: reconhecer só as palavras do roteiro (mais preciso)</span></label>
+    <div class="field"><span>Idioma</span>
+      <select id="s-lang">
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="pt-PT">Português (Portugal)</option>
+        <option value="en-US">Inglês — só com reconhecimento do navegador</option>
+        <option value="es-ES">Espanhol — só com reconhecimento do navegador</option>
+      </select>
+    </div>
+    <p class="muted small">Mudanças na voz valem a partir da próxima vez que você iniciar.</p>
+
+    <h3>Gravação</h3>
+    <label class="check"><input type="checkbox" id="s-raw"> <span>Gravar a voz sem filtros do navegador (som mais natural)</span></label>
+    <label class="check"><input type="checkbox" id="s-stopend"> <span>Parar a gravação 2 segundos depois do fim do texto</span></label>
+
+    <h3>Atalhos de teclado e pedal</h3>
+    <p class="muted small">Espaço: pausar/continuar · ← →: uma palavra · ↑ ↓ ou Page Up/Down: uma linha · Home: início · G: gravar · M: espelhar · F: tela cheia · + e −: tamanho da letra · Esc: sair</p>
+  </div>
+</aside>
+
+<!-- ================= Revisar take ================= -->
+<dialog id="dlg-review" class="sheet wide">
+  <div class="sheet-body">
+    <h2 id="rv-title">Takes</h2>
+    <div id="rv-player">
+      <video id="rv-video" controls playsinline></video>
+      <p id="rv-info" class="muted small"></p>
+      <div class="sheet-actions" style="justify-content:flex-start">
+        <button id="rv-save" class="btn primary"><svg class="ic"><use href="#i-down"/></svg>Salvar no aparelho</button>
+        <button id="rv-download" class="btn">Baixar arquivo</button>
+        <button id="rv-retake" class="btn">Regravar</button>
+        <button id="rv-discard" class="btn ghost danger">Descartar</button>
+      </div>
+      <p id="rv-hint" class="muted small"></p>
+    </div>
+    <h3>Takes deste roteiro</h3>
+    <ul id="rv-list" class="take-list"></ul>
+    <p id="rv-storage" class="muted small"></p>
+    <div class="sheet-actions"><button id="rv-close" class="btn">Fechar</button></div>
+  </div>
+</dialog>
+
+<!-- ================= Testar este aparelho ================= -->
+<section id="screen-diag" class="screen diag" hidden>
+  <header class="diag-head">
+    <button id="diag-back" class="btn ghost">← Voltar</button>
+    <h1>Testar este aparelho</h1>
+  </header>
+  <div class="diag-body">
+    <p class="muted">Faça este teste em cada celular ou tablet antes de gravar. Ele confere a câmera, a gravação e se a voz está fazendo o texto andar.</p>
+    <ul id="diag-checks" class="checks"></ul>
+
+    <section class="diag-card">
+      <h2>1. Câmera e gravação</h2>
+      <p class="muted small">Abre a câmera e grava 5 segundos para você conferir imagem e som.</p>
+      <div class="seg" data-name="diagFacing"><button value="user">Frontal</button><button value="environment">Traseira</button></div>
+      <video id="diag-video" playsinline muted autoplay></video>
+      <div class="level-bar"><div id="diag-level"></div></div>
+      <div class="row">
+        <button id="diag-cam" class="btn">Abrir câmera</button>
+        <button id="diag-rec" class="btn primary" disabled>Gravar 5 segundos</button>
+      </div>
+      <p id="diag-cam-out" class="muted small"></p>
+    </section>
+
+    <section class="diag-card">
+      <h2>2. Voz acompanhando o texto</h2>
+      <p class="muted small">Leia a frase abaixo em voz alta. As palavras ficam verdes quando são reconhecidas.</p>
+      <div class="seg" data-name="diagEngine"><button value="local">Offline (no aparelho)</button><button value="browser">Do navegador</button></div>
+      <p id="diag-phrase" class="diag-phrase"></p>
+      <div class="row"><button id="diag-voice" class="btn primary">Começar teste de voz</button></div>
+      <p id="diag-voice-out" class="muted small"></p>
+      <p id="diag-heard" class="heard"></p>
+    </section>
+
+    <section class="diag-card">
+      <h2>3. Instalar como app</h2>
+      <p class="muted small" id="diag-install"></p>
+    </section>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
